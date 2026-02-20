@@ -1,0 +1,88 @@
+  
+`html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta Secreta</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #d81b60, #f8bbd0); /*aquí cierro el gradiente */
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Fondo de corazones cayendo */
+    .corazon {
+      position: absolute;
+      color: red;
+      font-size: 24px;
+      animation: caer 6s linear infinite;
+    }
+    @keyframes caer {
+      0% { top: -10%; opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+
+    /* Carta */
+    .carta {
+      width: 300px;
+      height: 200px;
+      background: #f48fb1;
+      border: 3px solid #880e4f;
+      border-radius: 10px;
+      text-align: center;
+      padding: 20px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      transition: transform 0.5s;
+    }
+    .carta:hover {
+      transform: scale(1.05);
+    }
+    #mensaje {
+      display: none;
+      margin-top: 20px;
+      font-size: 20px;
+      color: #4a0e2e;
+    }
+  </style>
+</head>
+<body>
+  <!-- Carta -->
+  <div class="carta" onclick="document.getElementById('mensaje').style.display='block'">
+    <h2>💌 Carta Secreta 💌</h2>
+    <p>Haz clic para abrir...</p>
+    <div id="mensaje">
+      <p>Eres lo que más amo en secreto<br>
+      porque mi amor no te corresponde.</p>
+    </div>
+  </div>
+
+  <!-- Música romántica -->
+  <audio autoplay loop>
+    <source src="tuCancion.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <!-- Corazones cayendo -->
+  <script>
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.innerHTML = "❤️";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(corazon);
+      setTimeout(() => corazon.remove(), 6000);
+    }
+    setInterval(crearCorazon, 500);
+  </script>
+</body>
+</html>
+`
